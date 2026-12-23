@@ -1,6 +1,6 @@
 # Formfeed templates
 
-Validate and test your [Formfeed](https://formfeed.dev/?utm_source=github-action) document templates on every push, see the templates a pull request changes rendered before you merge it, and publish them from your default branch. Formfeed renders PDFs and images from HTML, Word and PowerPoint templates through an API; this action runs its command line, `formfeed`, in your workflow.
+Validate and test your [Formfeed](https://formfeed.dev/?utm_source=github-action) document templates on every push, see the templates a pull request changes rendered before you merge it, and publish them from your default branch. Formfeed renders PDFs and images from HTML, Word and PowerPoint templates through an API; this action runs its CLI, `formfeed`, in your workflow.
 
 ## Usage
 
@@ -49,8 +49,8 @@ A step that finds a problem fails the job, with every finding in the log.
 | --------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `api-key`             |                                | A Formfeed API key. Validation and tests run without one; previews and publishing need one. A test key (`ff_test_…`) renders previews for free. |
 | `working-directory`   | `.`                            | The folder of the Formfeed project, the one that holds `formfeed.json`.                                                                         |
-| `version`             | the current release            | The version of the `formfeed` command line the steps run.                                                                                       |
-| `node-version`        | `22`                           | The Node.js version the command line runs on.                                                                                                   |
+| `version`             | the current release            | The version of the `formfeed` CLI the steps run.                                                                                                |
+| `node-version`        | `22`                           | The Node.js version the CLI runs on.                                                                                                            |
 | `validate`            | `true`                         | Run `formfeed validate`.                                                                                                                        |
 | `test`                | `true`                         | Run `formfeed test` against the approved snapshots.                                                                                             |
 | `preview`             | `auto`                         | Render the changed templates. `auto` does it on pull requests when `api-key` is set; `true` and `false` decide it yourself.                     |
@@ -79,7 +79,7 @@ A step that finds a problem fails the job, with every finding in the log.
 - **A page count that was meant to change.** Add the label `pages-changed` (or the one `page-change-label` names) to the pull request: the preview still shows the change, and the job passes. For the label to take effect without a new push, let the workflow run when labels change: `pull_request: { types: [opened, synchronize, reopened, labeled, unlabeled] }`.
 - **What a page count does not catch.** A row that moves to the next page without changing the number of pages; the PDFs of both branches are linked in the comment for a look.
 - **Costs.** Comparing renders every data set twice. With a test key that costs nothing; with a live key, `compare: auto` does not compare, and `compare: true` counts the units of both renders.
-- **Your project.** `npx formfeed init` creates a project folder, and `npx formfeed init --from-workspace` pulls the templates your workspace has. See the [command line](https://docs.formfeed.dev/cli) and [CI usage](https://docs.formfeed.dev/cli/ci) in the documentation.
+- **Your project.** `npx formfeed init` creates a project folder, and `npx formfeed init --from-workspace` pulls the templates your workspace has. See the [CLI](https://docs.formfeed.dev/cli) and [CI usage](https://docs.formfeed.dev/cli/ci) in the documentation.
 - **Release channels.** To try a change before it is live, push to a channel (`channel: staging`) and publish it in a later step; see [release channels](https://docs.formfeed.dev/templates/release-channels).
 - **Versions.** `@v2` renders every data set and, with a test key, fails a pull request whose page counts changed. `@v1` stays on `v1.0.0`, which renders each template's default data set and compares nothing; to keep its previews on `@v2`, set `data-sets: default` and `compare: false`.
 

@@ -15,11 +15,11 @@ inputs:
     required: false
     default: '.'
   version:
-    description: The version of the formfeed command line the steps run.
+    description: The version of the formfeed CLI the steps run.
     required: false
     default: '0.3.37'
   node-version:
-    description: The Node.js version the command line runs on.
+    description: The Node.js version the CLI runs on.
     required: false
     default: '22'
   validate:
